@@ -6,7 +6,9 @@ A clean full-stack starter running on [vinext](https://github.com/cloudflare/vin
 
 The application is configured for Cloudflare Workers in `wrangler.jsonc`. The
 production Worker is named `eightbits-us` and serves `eightbits.us` and
-`www.eightbits.us` through Worker Routes.
+`www.eightbits.us` through Worker Routes. The custom domain `sica.eightbits.us`
+serves the Sica app landing page, with its root rewritten internally to `/sica`.
+Cloudflare manages DNS and TLS for that Worker custom domain.
 
 Authenticate once, then build and deploy:
 

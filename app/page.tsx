@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowUpRight, Braces, Cpu, Layers3, MessagesSquare } from "lucide-react";
+import { SicaPreview } from "@/components/sica-preview";
 import { BoriaOnlineCount } from "@/components/boria-online-count";
 
 function EightbitsMark({ compact = false }: { compact?: boolean }) {
@@ -39,15 +40,6 @@ function BoriaLogo() {
   );
 }
 
-function SicaLogo() {
-  return (
-    <div className="sica-logo" aria-label="Sica">
-      <span className="sica-mark" aria-hidden="true">&gt;_</span>
-      <span>SICA</span>
-    </div>
-  );
-}
-
 function FlyFlyLogo() {
   return (
     <div className="flyfly-logo" aria-label="Fly Fly">
@@ -57,10 +49,10 @@ function FlyFlyLogo() {
 }
 
 const services = [
-  { number: "01", primary: true, icon: MessagesSquare, title: "Software consulting", text: "We help teams turn complex business and technical challenges into clear, practical software strategies, with senior guidance from discovery through delivery.", tags: ["Technology strategy", "Solution architecture", "Delivery planning"] },
-  { number: "02", icon: Cpu, title: "Intelligent automation", text: "We turn repetitive, high-friction workflows into dependable automated systems with clear controls, human oversight, and measurable outcomes.", tags: ["Workflow discovery", "Agent systems", "Human oversight"] },
-  { number: "03", icon: Braces, title: "Software engineering", text: "We build the platforms, integrations, and internal tools that make automation reliable, secure, and maintainable.", tags: ["Web platforms", "Integrations", "Infrastructure"] },
-  { number: "04", icon: Layers3, title: "Digital modernization", text: "We prepare legacy processes and services for automation through practical redesign, accessible interfaces, and sound technical planning.", tags: ["Service design", "Process redesign", "Technical planning"] },
+  { primary: true, icon: MessagesSquare, title: "Software consulting", text: "We help teams turn complex business and technical challenges into clear, practical software strategies, with senior guidance from discovery through delivery.", tags: ["Technology strategy", "Solution architecture", "Delivery planning"] },
+  { icon: Cpu, title: "Intelligent automation", text: "We turn repetitive, high-friction workflows into dependable automated systems with clear controls, human oversight, and measurable outcomes.", tags: ["Workflow discovery", "Agent systems", "Human oversight"] },
+  { icon: Braces, title: "Software engineering", text: "We build the platforms, integrations, and internal tools that make automation reliable, secure, and maintainable.", tags: ["Web platforms", "Integrations", "Infrastructure"] },
+  { icon: Layers3, title: "Digital modernization", text: "We prepare legacy processes and services for automation through practical redesign, accessible interfaces, and sound technical planning.", tags: ["Service design", "Process redesign", "Technical planning"] },
 ];
 
 export default function Home() {
@@ -84,14 +76,14 @@ export default function Home() {
       <section className="services shell" id="services">
         <div className="section-intro"><p className="section-label">/ Consulting &amp; delivery</p><h2>From challenge<br />to reliable system.</h2><p>We help teams clarify complex technology decisions, shape the right approach, and deliver dependable systems that create measurable operational value.</p></div>
         <div className="service-list">
-          {services.map(({ number, primary, icon: Icon, title, text, tags }) => <article className={`service-row${primary ? " service-row-primary" : ""}`} key={title}><span className="service-number">{number}</span><span className="service-icon"><Icon size={24} strokeWidth={1.5} /></span><div><h3>{title}</h3><p>{text}</p></div><ul>{tags.map((tag) => <li key={tag}>{tag}</li>)}</ul></article>)}
+          {services.map(({ primary, icon: Icon, title, text, tags }) => <article className={`service-row${primary ? " service-row-primary" : ""}`} key={title}><span className="service-icon"><Icon size={24} strokeWidth={1.5} /></span><div><h3>{title}</h3><p>{text}</p></div><ul>{tags.map((tag) => <li key={tag}>{tag}</li>)}</ul></article>)}
         </div>
       </section>
 
       <section className="products" id="products"><div className="shell">
         <div className="products-heading"><p className="section-label">/ Applied innovation</p><h2>Technology proven<br />through practice.</h2><p>Our own products keep our team close to emerging technology, real operating constraints, and the discipline of shipping usable systems.</p></div>
         <article className="product-card taskwish-card">
-          <div className="product-copy"><div className="product-meta"><span>01 / Visual automation</span><span>LOW-CODE PLATFORM</span></div><TaskwishLogo /><h3>Build your autonomous company visually.</h3><p>Bring agents, tools, and business processes together on one visual canvas. Build and manage workflows with low-code tools, then run them in TaskWish Cloud or on your own infrastructure.</p><a href="https://taskwish.ai" target="_blank" rel="noreferrer">Explore TaskWish <ArrowUpRight size={17} /></a></div>
+          <div className="product-copy"><div className="product-meta"><span>Visual automation</span><span>LOW-CODE PLATFORM</span></div><TaskwishLogo /><h3>Build your autonomous company visually.</h3><p>Bring agents, tools, and business processes together on one visual canvas. Build and manage workflows with low-code tools, then run them in TaskWish Cloud or on your own infrastructure.</p><a href="https://taskwish.ai" target="_blank" rel="noreferrer">Explore TaskWish <ArrowUpRight size={17} /></a></div>
           <div className="taskwish-visual" aria-hidden="true">
             <div className="code-top"><span /><span /><span /><b>WORKFLOW CANVAS</b></div>
             <div className="taskwish-workflow">
@@ -105,26 +97,15 @@ export default function Home() {
           </div>
         </article>
         <article className="product-card sica-card">
-          <div className="product-copy"><div className="product-meta"><span>02 / Communication infrastructure</span><span>OPEN SOURCE</span></div><SicaLogo /><h3>Matrix messaging, built for the command line.</h3><p>A TypeScript CLI for rooms, messages, replies, read state, and BridgeV2 integrations. It speaks directly to the Matrix API and is ready for scripts and agents.</p><a href="https://www.npmjs.com/package/sica" target="_blank" rel="noreferrer">View Sica on npm <ArrowUpRight size={17} /></a></div>
-          <div className="sica-visual" aria-hidden="true">
-            <div className="terminal-top"><span /><span /><span /><b>SICA // MATRIX CLIENT</b></div>
-            <div className="terminal-lines">
-              <p><i>$</i> npm install -g sica</p>
-              <p><i>$</i> sica rooms --unread</p>
-              <p className="terminal-result"><span># operations</span><b>4 unread</b></p>
-              <p className="terminal-result"><span># product-lab</span><b>2 unread</b></p>
-              <p><i>$</i> sica send <span className="terminal-room">#operations</span> &quot;Deploy complete.&quot;</p>
-              <p className="terminal-success">✓ message sent</p>
-            </div>
-            <div className="sica-protocol"><span>MATRIX</span><i /> <span>BRIDGEV2</span><i /> <span>JSON</span></div>
-          </div>
+          <div className="product-copy"><div className="product-meta"><span>Messages &amp; news</span><span>APP</span></div><div className="sica-logo">SICA</div><h3>Your conversations.<br />Your world.</h3><p>A focused place for direct messages, invite-only channels, and world headlines. Sica brings Matrix conversations and the news sources you choose together in a native mobile app.</p><a href="https://sica.eightbits.us">Explore Sica</a></div>
+          <SicaPreview />
         </article>
         <article className="product-card boria-card">
           <div className="boria-visual"><div className="radar-grid" aria-hidden="true" /><span className="drone drone-one" aria-hidden="true">◇</span><span className="drone drone-two" aria-hidden="true">◇</span><span className="drone drone-three" aria-hidden="true">◇</span><BoriaOnlineCount /><div className="coordinates" aria-hidden="true">NORTH RIDGE / ADRIATIC ARC<br />WIND 12 KT / MESH STABLE</div></div>
-          <div className="product-copy"><div className="product-meta"><span>03 / Autonomous hardware</span><span>EARLY ACCESS</span></div><BoriaLogo /><h3>Autonomous machines that think together.</h3><p>Mountain-born hardware and an open, peer-to-peer protocol for drone swarms that coordinate even when the network breaks.</p><a href="https://boria.ai" target="_blank" rel="noreferrer">Explore Boria <ArrowUpRight size={17} /></a></div>
+          <div className="product-copy"><div className="product-meta"><span>Autonomous hardware</span><span>EARLY ACCESS</span></div><BoriaLogo /><h3>Autonomous machines that think together.</h3><p>Mountain-born hardware and an open, peer-to-peer protocol for drone swarms that coordinate even when the network breaks.</p><a href="https://boria.ai" target="_blank" rel="noreferrer">Explore Boria <ArrowUpRight size={17} /></a></div>
         </article>
         <article className="product-card flyfly-card">
-          <div className="product-copy"><div className="product-meta"><span>04 / Business travel</span><span>PRIVATE SERVICE</span></div><FlyFlyLogo /><h3>Business class, beautifully arranged.</h3><p>A private travel advisor for business-class flights, considered stays, airport transfers, and live support from Prishtina to the world.</p><a href="https://flyfly.biz" target="_blank" rel="noreferrer">Visit Fly Fly <ArrowUpRight size={17} /></a></div>
+          <div className="product-copy"><div className="product-meta"><span>Business travel</span><span>PRIVATE SERVICE</span></div><FlyFlyLogo /><h3>Business class, beautifully arranged.</h3><p>A private travel advisor for business-class flights, considered stays, airport transfers, and live support from Prishtina to the world.</p><a href="https://flyfly.biz" target="_blank" rel="noreferrer">Visit Fly Fly <ArrowUpRight size={17} /></a></div>
           <div className="flyfly-visual" aria-hidden="true">
             <div className="flight-board-top"><span>FLY FLY / BUSINESS NETWORK</span><span>FROM PRISHTINA</span></div>
             <div className="departure"><small>YOUR DEPARTURE</small><strong>PRN</strong><span>Prishtina, Kosovo</span></div>

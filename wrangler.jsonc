@@ -7,6 +7,10 @@
   "preview_urls": false,
   "routes": [
     {
+      "pattern": "sica.eightbits.us",
+      "custom_domain": true
+    },
+    {
       "pattern": "eightbits.us/*",
       "zone_name": "eightbits.us"
     },
