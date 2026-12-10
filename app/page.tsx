@@ -67,7 +67,7 @@ export default function Home() {
       <section className="hero shell" id="top">
         <div className="hero-orbit" aria-hidden="true"><span className="orbit orbit-one" /><span className="orbit orbit-two" /><span className="orbit-dot dot-one" /><span className="orbit-dot dot-two" /><span className="orbit-core"><EightbitsMark compact /></span></div>
         <div className="hero-kicker"><span>Intelligent automation · Software engineering · Digital modernization</span><span>Tirana · New York · Remote</span></div>
-        <h1>AUTOMATION<br /><em>FOR CRITICAL WORK.</em></h1>
+        <h1>SMART SOFTWARE.<br /><em>REAL PROGRESS.</em></h1>
         <div className="hero-bottom"><p>Eightbits helps public-sector and enterprise teams automate complex workflows by combining AI, dependable software, and human oversight.</p><a href="#services" className="round-link" aria-label="Explore our automation capabilities"><ArrowDownRight size={28} /></a></div>
       </section>
 
@@ -134,7 +134,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contact shell"><div><p className="section-label">/ Start a conversation</p><h2>TELL US THE<br /><em>MISSION.</em></h2></div><a href="mailto:hello@eightbits.us" className="contact-link">hello@eightbits.us <ArrowUpRight size={30} /></a></section>
+      <section className="contact shell"><div><p className="section-label">/ Start a conversation</p><h2>LET&apos;S BUILD<br /><em>WHAT&apos;S NEXT.</em></h2></div><a href="mailto:hello@eightbits.us" className="contact-link">hello@eightbits.us <ArrowUpRight size={30} /></a></section>
       <footer className="shell"><EightbitsMark /><p>Intelligent automation for critical work.</p><div><a href="https://www.linkedin.com/company/eight-8-bits/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#top">Back to top ↑</a></div></footer>
     </main>
   );

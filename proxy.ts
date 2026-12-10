@@ -1,9 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server";
 
 export function proxy(request: NextRequest) {
-  if (request.nextUrl.hostname === "sica.eightbits.us" && request.nextUrl.pathname === "/") {
+  if (request.nextUrl.hostname === "sica.eightbits.us" && ["/", "/terms", "/privacy"].includes(request.nextUrl.pathname)) {
     const destination = request.nextUrl.clone();
-    destination.pathname = "/sica";
+    destination.pathname = request.nextUrl.pathname === "/" ? "/sica" : `/sica${request.nextUrl.pathname}`;
     return NextResponse.rewrite(destination);
   }
 
