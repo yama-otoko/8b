@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Braces, Cpu, Layers3, MessagesSquare } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Braces, Cpu, Layers3, MessagesSquare, Mail, Sparkles } from "lucide-react";
 import { SicaPreview } from "@/components/sica-preview";
 import { BoriaOnlineCount } from "@/components/boria-online-count";
 
@@ -83,17 +83,17 @@ export default function Home() {
       <section className="products" id="products"><div className="shell">
         <div className="products-heading"><p className="section-label">/ Applied innovation</p><h2>Technology proven<br />through practice.</h2><p>Our own products keep our team close to emerging technology, real operating constraints, and the discipline of shipping usable systems.</p></div>
         <article className="product-card taskwish-card">
-          <div className="product-copy"><div className="product-meta"><span>Visual automation</span><span>LOW-CODE PLATFORM</span></div><TaskwishLogo /><h3>Build your autonomous company visually.</h3><p>Bring agents, tools, and business processes together on one visual canvas. Build and manage workflows with low-code tools, then run them in TaskWish Cloud or on your own infrastructure.</p><a href="https://taskwish.ai" target="_blank" rel="noreferrer">Explore TaskWish <ArrowUpRight size={17} /></a></div>
-          <div className="taskwish-visual" aria-hidden="true">
-            <div className="code-top"><span /><span /><span /><b>WORKFLOW CANVAS</b></div>
-            <div className="taskwish-workflow">
-              <div className="taskwish-node"><span>01 / TRIGGER</span><strong>New request</strong><small>Start when work arrives</small></div>
-              <i className="taskwish-connector">↓</i>
-              <div className="taskwish-node taskwish-node-agent"><span>02 / AGENT</span><strong>Understand &amp; act</strong><small>Connect intelligence to your tools</small></div>
-              <i className="taskwish-connector">↓</i>
-              <div className="taskwish-node"><span>03 / ACTION</span><strong>Keep tools in sync</strong><small>Move the process forward</small></div>
+          <div className="product-copy"><div className="product-meta"><span>Visual automation</span><span>LOW-CODE PLATFORM</span></div><TaskwishLogo /><h3>Your autonomous company, <em>visualized.</em></h3><p>Bring actors, agents, and company processes together on a clear, editable canvas. Build visually, connect your tools, and run your workflows in TaskWish Cloud or on your own infrastructure.</p><a href="https://taskwish.ai" target="_blank" rel="noreferrer">Explore TaskWish</a></div>
+          <div className="taskwish-visual" role="img" aria-label="TaskWish canvas example: a support agent receives a new email and generates text to triage the request.">
+            <div className="taskwish-canvas-label">Your company, on one canvas</div>
+            <div className="taskwish-actor-canvas" aria-hidden="true">
+              <div className="taskwish-actor"><div className="taskwish-actor-icon"><img src="/taskwish/support-agent.svg" alt="" width="80" height="80" /></div><strong>Support agent</strong></div>
+              <div className="taskwish-behavior">
+                <div className="taskwish-canvas-group"><span>On</span><div className="taskwish-canvas-step"><Mail size={24} strokeWidth={1.5} /><strong>New email</strong></div></div>
+                <div className="taskwish-canvas-group"><span>Steps</span><div className="taskwish-canvas-step"><Sparkles size={24} strokeWidth={1.5} /><div><small>Generate text</small><strong>Triage request</strong></div></div></div>
+              </div>
             </div>
-            <div className="taskwish-runtime"><span>TaskWish Cloud</span><i>or</i><span>Your infrastructure</span></div>
+            <div className="taskwish-canvas-footer"><span>Build visually</span><span>Run anywhere</span></div>
           </div>
         </article>
         <article className="product-card sica-card">
