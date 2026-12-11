@@ -1,6 +1,5 @@
 import { ArrowDownRight, ArrowUpRight, Braces, Cpu, Layers3, MessagesSquare, Mail, Sparkles } from "lucide-react";
 import { SicaPreview } from "@/components/sica-preview";
-import { BoriaOnlineCount } from "@/components/boria-online-count";
 
 function EightbitsMark({ compact = false }: { compact?: boolean }) {
   return (
@@ -101,17 +100,13 @@ export default function Home() {
           <SicaPreview />
         </article>
         <article className="product-card boria-card">
-          <div className="boria-visual"><div className="radar-grid" aria-hidden="true" /><span className="drone drone-one" aria-hidden="true">◇</span><span className="drone drone-two" aria-hidden="true">◇</span><span className="drone drone-three" aria-hidden="true">◇</span><BoriaOnlineCount /><div className="coordinates" aria-hidden="true">NORTH RIDGE / ADRIATIC ARC<br />WIND 12 KT / MESH STABLE</div></div>
-          <div className="product-copy"><div className="product-meta"><span>Autonomous hardware</span><span>EARLY ACCESS</span></div><BoriaLogo /><h3>Autonomous machines that think together.</h3><p>Mountain-born hardware and an open, peer-to-peer protocol for drone swarms that coordinate even when the network breaks.</p><a href="https://boria.ai" target="_blank" rel="noreferrer">Explore Boria <ArrowUpRight size={17} /></a></div>
+          <div className="boria-visual"><img className="boria-services-image" src="/boria/hero-services.png" alt="Concept illustration of security and delivery drones above a coastal facility beneath a drone light show" loading="lazy" width="1672" height="941" /><div className="boria-services-caption"><span>Security · Drone shows · Delivery</span><span>Concept visual</span></div></div>
+          <div className="product-copy"><div className="product-meta"><span>Drone services · Concept</span><span>SECURITY / SHOWS / DELIVERY</span></div><BoriaLogo /><h3>Protect.<br />Illuminate.<br />Deliver.</h3><p>Drone-assisted security for sites and events, custom light shows for unforgettable celebrations, and delivery for packages, supplies, and site logistics. Every project starts with your location, timing, and purpose.</p><a href="https://boria.ai" target="_blank" rel="noreferrer">Explore Boria</a></div>
         </article>
         <article className="product-card flyfly-card">
-          <div className="product-copy"><div className="product-meta"><span>Business travel</span><span>PRIVATE SERVICE</span></div><FlyFlyLogo /><h3>Business class, beautifully arranged.</h3><p>A private travel advisor for business-class flights, considered stays, airport transfers, and live support from Prishtina to the world.</p><a href="https://flyfly.biz" target="_blank" rel="noreferrer">Visit Fly Fly <ArrowUpRight size={17} /></a></div>
-          <div className="flyfly-visual" aria-hidden="true">
-            <div className="flight-board-top"><span>FLY FLY / BUSINESS NETWORK</span><span>FROM PRISHTINA</span></div>
-            <div className="departure"><small>YOUR DEPARTURE</small><strong>PRN</strong><span>Prishtina, Kosovo</span></div>
-            <div className="route-line"><i /><b>✦</b><i /></div>
-            <div className="destinations"><span>BCN</span><span>MXP</span><span>MUC</span><span>VIE</span><span>CDG</span><span>NYC</span></div>
-            <div className="flight-services"><span>BUSINESS CLASS</span><span>PRIVATE TRANSFERS</span><span>LIVE SUPPORT</span></div>
+          <div className="product-copy"><div className="product-meta"><span>Private business travel</span><span>BY INVITATION</span></div><FlyFlyLogo /><h3>Business,<br /><em>beyond.</em></h3><p>From Prishtina to Barcelona, Milano, Munich, Vienna, Paris, and New York. One private travel advisor brings business-class flights, hotels, transfers, and live support into a single plan. Invited members can request journeys and manage their trips online.</p><a href="https://flyfly.biz/auth" target="_blank" rel="noreferrer">Request an invite</a></div>
+          <div className="flyfly-visual">
+            <img className="flyfly-banner" src="/flyfly/hero-business-class.png" alt="A private business-class suite overlooking the clouds at sunset" loading="lazy" />
           </div>
         </article>
       </div></section>
