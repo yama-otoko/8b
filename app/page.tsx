@@ -1,4 +1,5 @@
-import { ArrowDownRight, ArrowUpRight, Braces, Cpu, Layers3, MessagesSquare, Mail, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Braces, Cpu, Layers3, MessagesSquare } from "lucide-react";
+import { TaskwishPreview } from "@/components/taskwish-preview";
 import { SicaPreview } from "@/components/sica-preview";
 
 function EightbitsMark({ compact = false }: { compact?: boolean }) {
@@ -56,7 +57,7 @@ const services = [
 
 export default function Home() {
   return (
-    <main>
+    <main className="home-page">
       <header className="site-header shell">
         <a className="logo-link" href="#top" aria-label="Eightbits home"><EightbitsMark /></a>
         <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#products">Products</a><a href="#approach">Approach</a><a href="#careers">Careers</a></nav>
@@ -64,13 +65,10 @@ export default function Home() {
       </header>
 
       <section className="hero shell" id="top">
-        <div className="hero-orbit" aria-hidden="true"><span className="orbit orbit-one" /><span className="orbit orbit-two" /><span className="orbit-dot dot-one" /><span className="orbit-dot dot-two" /><span className="orbit-core"><EightbitsMark compact /></span></div>
-        <div className="hero-kicker"><span>Intelligent automation · Software engineering · Digital modernization</span><span>Tirana · New York · Remote</span></div>
         <h1>SMART SOFTWARE.<br /><em>REAL PROGRESS.</em></h1>
         <div className="hero-bottom"><p>Eightbits helps public-sector and enterprise teams automate complex workflows by combining AI, dependable software, and human oversight.</p><a href="#services" className="round-link" aria-label="Explore our automation capabilities"><ArrowDownRight size={28} /></a></div>
       </section>
 
-      <div className="marquee" aria-label="Our capabilities"><div>AUTOMATION <i /> AI SYSTEMS <i /> WORKFLOW DESIGN <i /> ENGINEERING <i /> INTEGRATION <i /> AUTOMATION <i /> AI SYSTEMS <i /> WORKFLOW DESIGN <i /> ENGINEERING <i /> INTEGRATION</div></div>
 
       <section className="services shell" id="services">
         <div className="section-intro"><p className="section-label">/ Consulting &amp; delivery</p><h2>From challenge<br />to reliable system.</h2><p>We help teams clarify complex technology decisions, shape the right approach, and deliver dependable systems that create measurable operational value.</p></div>
@@ -81,26 +79,17 @@ export default function Home() {
 
       <section className="products" id="products"><div className="shell">
         <div className="products-heading"><p className="section-label">/ Applied innovation</p><h2>Technology proven<br />through practice.</h2><p>Our own products keep our team close to emerging technology, real operating constraints, and the discipline of shipping usable systems.</p></div>
+        <div className="product-list">
         <article className="product-card taskwish-card">
           <div className="product-copy"><div className="product-meta"><span>Visual automation</span><span>LOW-CODE PLATFORM</span></div><TaskwishLogo /><h3>Your autonomous company, <em>visualized.</em></h3><p>Bring actors, agents, and company processes together on a clear, editable canvas. Build visually, connect your tools, and run your workflows in TaskWish Cloud or on your own infrastructure.</p><a href="https://taskwish.ai" target="_blank" rel="noreferrer">Explore TaskWish</a></div>
-          <div className="taskwish-visual" role="img" aria-label="TaskWish canvas example: a support agent receives a new email and generates text to triage the request.">
-            <div className="taskwish-canvas-label">Your company, on one canvas</div>
-            <div className="taskwish-actor-canvas" aria-hidden="true">
-              <div className="taskwish-actor"><div className="taskwish-actor-icon"><img src="/taskwish/support-agent.svg" alt="" width="80" height="80" /></div><strong>Support agent</strong></div>
-              <div className="taskwish-behavior">
-                <div className="taskwish-canvas-group"><span>On</span><div className="taskwish-canvas-step"><Mail size={24} strokeWidth={1.5} /><strong>New email</strong></div></div>
-                <div className="taskwish-canvas-group"><span>Steps</span><div className="taskwish-canvas-step"><Sparkles size={24} strokeWidth={1.5} /><div><small>Generate text</small><strong>Triage request</strong></div></div></div>
-              </div>
-            </div>
-            <div className="taskwish-canvas-footer"><span>Build visually</span><span>Run anywhere</span></div>
-          </div>
+          <TaskwishPreview />
         </article>
         <article className="product-card sica-card">
           <div className="product-copy"><div className="product-meta"><span>Messages &amp; news</span><span>APP</span></div><div className="sica-logo">SICA</div><h3>Your conversations.<br />Your world.</h3><p>A focused place for direct messages, invite-only channels, and world headlines. Sica brings Matrix conversations and the news sources you choose together in a native mobile app.</p><a href="https://sica.eightbits.us">Explore Sica</a></div>
           <SicaPreview />
         </article>
         <article className="product-card boria-card">
-          <div className="boria-visual"><img className="boria-services-image" src="/boria/hero-services.png" alt="Concept illustration of security and delivery drones above a coastal facility beneath a drone light show" loading="lazy" width="1672" height="941" /><div className="boria-services-caption"><span>Security · Drone shows · Delivery</span><span>Concept visual</span></div></div>
+          <div className="boria-visual"><span className="boria-concept-badge">Concept</span><img className="boria-services-image" src="/boria/hero-services.png" alt="Concept illustration of security and delivery drones above a coastal facility beneath a drone light show" loading="lazy" width="1672" height="941" /><div className="boria-services-caption"><span>Security · Drone shows · Delivery</span><span>Concept visual</span></div></div>
           <div className="product-copy"><div className="product-meta"><span>Drone services · Concept</span><span>SECURITY / SHOWS / DELIVERY</span></div><BoriaLogo /><h3>Protect.<br />Illuminate.<br />Deliver.</h3><p>Drone-assisted security for sites and events, custom light shows for unforgettable celebrations, and delivery for packages, supplies, and site logistics. Every project starts with your location, timing, and purpose.</p><a href="https://boria.ai" target="_blank" rel="noreferrer">Explore Boria</a></div>
         </article>
         <article className="product-card flyfly-card">
@@ -109,9 +98,10 @@ export default function Home() {
             <img className="flyfly-banner" src="/flyfly/hero-business-class.png" alt="A private business-class suite overlooking the clouds at sunset" loading="lazy" />
           </div>
         </article>
+        </div>
       </div></section>
 
-      <section className="studio shell" id="approach"><p className="section-label">/ How we work</p><div className="studio-grid"><h2>Automation with<br />accountability.</h2><div><p>Eightbits combines workflow analysis, product judgment, and engineering depth in one accountable team.</p><p>We start with the work itself, automate where it creates clear value, and keep people in control of consequential decisions.</p></div><div className="studio-principles"><span><b>01</b>Start with the workflow</span><span><b>02</b>Design for human control</span><span><b>03</b>Measure operational value</span></div></div></section>
+      <section className="studio shell" id="approach"><p className="section-label">/ How we work</p><div className="studio-grid"><h2>Automation with<br />accountability.</h2><div><p>Eightbits combines workflow analysis, product judgment, and engineering depth in one accountable team.</p><p>We start with the work itself, automate where it creates clear value, and keep people in control of consequential decisions.</p></div><div className="studio-principles"><span>Start with the workflow</span><span>Design for human control</span><span>Measure operational value</span><span>Improve with feedback</span></div></div></section>
 
       <section className="careers shell" id="careers" aria-labelledby="careers-title">
         <div className="careers-intro">
